@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>PrimeTec WMS — Démonstration Interactive (Algérie)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans+Arabic:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --ink: #141413;
+    --muted: #4A4A46;
+    --subtle: #787772;
+    --rule: #D6D4CE;
+    --stone: #F5F4F0;
+    --accent: #0D5C63;
+    --white: #FFFFFF;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+    color: var(--ink);
+    background: var(--white);
+    line-height: 1.55;
+  }
+  .mono { font-family: "IBM Plex Mono", Consolas, monospace; font-variant-numeric: tabular-nums; }
+  .ar { font-family: "IBM Plex Sans Arabic", sans-serif; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 28px 20px 64px; }
+
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--rule);
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand img { width: 38px; height: 38px; border-radius: 6px; }
+  .brand-title { font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; font-size: 14px; }
+  .brand-sub { font-size: 12px; color: var(--subtle); }
+  .nav-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+  .btn {
+    display: inline-block;
+    padding: 9px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    border: 1px solid var(--ink);
+    color: var(--ink);
+    background: var(--white);
+  }
+  .btn-primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--white);
+  }
+  .btn:hover { opacity: 0.9; }
+
+  .hero {
+    padding: 36px 0 28px;
+    border-bottom: 2px solid var(--ink);
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 28px;
+    align-items: end;
+  }
+  .kicker {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+  h1 { font-size: 36px; line-height: 1.1; letter-spacing: -0.025em; margin-bottom: 8px; }
+  .hero-ar { font-size: 18px; color: var(--muted); font-weight: 600; }
+  .hero-desc { font-size: 15px; color: var(--muted); }
+  .hero-desc strong { color: var(--ink); }
+
+  .section { padding: 34px 0; border-bottom: 1px solid var(--rule); }
+  .sec-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 16px; gap: 12px; flex-wrap: wrap; }
+  .sec-title { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; }
+  .sec-note { font-size: 12px; color: var(--subtle); }
+
+  .video-box {
+    border: 1px solid var(--rule);
+    background: #0F1419;
+    padding: 6px;
+  }
+  .video-box video {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .pillars {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin-top: 24px;
+  }
+  .pillar { border-top: 2px solid var(--ink); padding-top: 12px; }
+  .pillar h3 { font-size: 15px; margin-bottom: 6px; }
+  .pillar p { font-size: 13.5px; color: var(--muted); }
+
+  .cta-band {
+    background: var(--stone);
+    border-top: 2px solid var(--ink);
+    padding: 24px;
+    margin-top: 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .cta-band h2 { font-size: 20px; margin-bottom: 4px; }
+  .cta-band p { font-size: 14px; color: var(--muted); }
+
+  footer {
+    margin-top: 28px;
+    font-size: 12px;
+    color: var(--subtle);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  @media (max-width: 760px) {
+    .hero, .pillars { grid-template-columns: 1fr; }
+    h1 { font-size: 28px; }
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <img src="app_logo.png" alt="PrimeTec WMS" />
+        <div>
+          <div class="brand-title">PrimeTec WMS</div>
+          <div class="brand-sub">Gestion d'Entrepôts · Blida · Aïn Defla · Chlef</div>
+        </div>
+      </div>
+      <div class="nav-actions">
+        <a class="btn" href="PrimeTec_WMS_Walkthrough.html">Guide Interactif (FR / AR)</a>
+        <a class="btn" href="Proposition_Commerciale_PrimeTec_WMS.pdf" target="_blank">Proposition PDF</a>
+        <a class="btn btn-primary" href="mailto:housssemazizou@gmail.com?subject=Demande%20de%20d%C3%A9mo%20PrimeTec%20WMS">Demander une Démo</a>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div>
+        <div class="kicker mono">Démonstration Officielle · 100 % Hors-Ligne</div>
+        <h1>Reprenez le contrôle total de votre dépôt.</h1>
+        <div class="hero-ar ar" dir="rtl">برايم تك للمستودعات — تسيير دقيق للمخزون بدون إنترنت</div>
+      </div>
+      <p class="hero-desc">
+        Découvrez en <strong>66 secondes</strong> comment les grossistes, distributeurs et dépôts (privés &amp; publics) éliminent les péremptions, les écarts d'inventaire et les erreurs de préparation — sur PC Windows et smartphones, sans Internet.
+      </p>
+    </section>
+
+    <section class="section">
+      <div class="sec-head">
+        <div class="sec-title">01 · Vidéo de Démonstration (66 secondes)</div>
+        <div class="sec-note mono">INTERFACE DISPONIBLE EN FRANÇAIS · العربية · ENGLISH</div>
+      </div>
+      <div class="video-box">
+        <video controls preload="metadata" playsinline>
+          <source src="PrimeTec_WMS_Tutorial.mp4" type="video/mp4" />
+          Votre navigateur ne supporte pas la lecture vidéo.
+        </video>
+      </div>
+      <div class="pillars">
+        <div class="pillar">
+          <h3>Alertes péremption &amp; stock mort</h3>
+          <p>Détection 90, 30 et 7 jours avant expiration d'un lot et repérage des articles sans rotation depuis plus de 3 mois.</p>
+        </div>
+        <div class="pillar">
+          <h3>Inventaire en Mode Aveugle</h3>
+          <p>Vos magasiniers comptent sans voir les quantités théoriques : fin des faux comptages et des écarts cachés.</p>
+        </div>
+        <div class="pillar">
+          <h3>Plan 2D &amp; Scan sur Smartphone</h3>
+          <p>Localisation exacte de chaque rayon, étiquettes thermiques en 1 clic et scan par téléphone en Wi-Fi local sans terminaux coûteux.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-band">
+      <div>
+        <h2>Testez PrimeTec WMS dans votre dépôt (15 min gratuit)</h2>
+        <p>Déplacement sur site dans les wilayas de Blida, Aïn Defla et Chlef · Facture Proforma sous 24h.</p>
+      </div>
+      <div class="nav-actions">
+        <a class="btn" href="PrimeTec_WMS_Walkthrough.html">Explorer les écrans</a>
+        <a class="btn btn-primary" href="mailto:housssemazizou@gmail.com?subject=Demande%20de%20d%C3%A9mo%20sur%20site%20-%20PrimeTec%20WMS">Réserver une démo gratuite</a>
+      </div>
+    </section>
+
+    <footer>
+      <span>PrimeTec Suite — Houssem Eddine Azizou · housssemazizou@gmail.com</span>
+      <span class="mono">Blida · Aïn Defla · Chlef</span>
+    </footer>
+  </div>
+</body>
+</html>
